@@ -1,0 +1,82 @@
+
+======================================================================
+  PODEM ATPG — Test Generation Report
+======================================================================
+
+  Netlist       : examples/c17.bench
+  Circuit  PIs=5  POs=2  Gates=6  Nets=11  Levels=3
+  Total faults  : 22
+  Collapsed     : 16
+  Elapsed       : 0.001 s
+
+======================================================================
+  Step 1 — Circuit Levelization
+======================================================================
+  Level  0 : PIs  ['1', '2', '3', '6', '7']
+  Level  1 : 10=NAND(1,3), 11=NAND(3,6)
+  Level  2 : 16=NAND(2,11), 19=NAND(11,7)
+  Level  3 : 22=NAND(10,16), 23=NAND(16,19)
+
+======================================================================
+  Step 2 — Fault Equivalence (Collapsed Fault List)
+======================================================================
+
+  Equivalence classes (6 classes, 6 faults removed):
+
+    10 SA-1             ← { 10 SA-1, 1 SA-0 }
+    11 SA-1             ← { 11 SA-1, 6 SA-0 }
+    16 SA-1             ← { 16 SA-1, 2 SA-0 }
+    19 SA-1             ← { 19 SA-1, 7 SA-0 }
+    22 SA-1             ← { 22 SA-1, 10 SA-0 }
+    23 SA-1             ← { 23 SA-1, 19 SA-0 }
+
+  Collapsed fault list (16 faults):
+      1. 1 SA-1
+      2. 2 SA-1
+      3. 3 SA-0
+      4. 3 SA-1
+      5. 6 SA-1
+      6. 7 SA-1
+      7. 10 SA-1
+      8. 11 SA-0
+      9. 11 SA-1
+     10. 16 SA-0
+     11. 16 SA-1
+     12. 19 SA-1
+     13. 22 SA-0
+     14. 22 SA-1
+     15. 23 SA-0
+     16. 23 SA-1
+
+======================================================================
+  Step 3 — PODEM Test Vectors
+======================================================================
+
+  Fault                    1     2     3     6     7   Result
+  ────────────────────  ────────────────────────────   ────────────
+  1 SA-1                   0     0     1     x     x   DETECTED
+  2 SA-1                   x     0     0     x     x   DETECTED
+  3 SA-0                   1     1     1     1     1   DETECTED
+  3 SA-1                   1     1     0     1     1   DETECTED
+  6 SA-1                   x     1     1     0     1   DETECTED
+  7 SA-1                   x     0     0     x     0   DETECTED
+  10 SA-1                  1     0     1     x     x   DETECTED
+  11 SA-0                  x     1     0     x     x   DETECTED
+  11 SA-1                  x     1     1     1     1   DETECTED
+  16 SA-0                  0     0     x     x     x   DETECTED
+  16 SA-1                  x     1     0     x     x   DETECTED
+  19 SA-1                  x     0     0     x     1   DETECTED
+  22 SA-0                  1     x     1     x     x   DETECTED
+  22 SA-1                  0     0     x     x     x   DETECTED
+  23 SA-0                  x     1     0     x     x   DETECTED
+  23 SA-1                  x     0     1     1     x   DETECTED
+
+======================================================================
+  Summary
+======================================================================
+
+  Faults tested   : 16
+  Detected        : 16
+  Not detected    : 0
+  Fault coverage  : 100.00 %
+

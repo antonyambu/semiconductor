@@ -1,0 +1,74 @@
+F:\work\brtk> & "C:/Program Files/Anaconda3/python.exe" -m podem_atpg examples/mixed_gates.bench
+
+======================================================================
+  PODEM ATPG — Test Generation Report
+======================================================================
+
+  Netlist       : examples/mixed_gates.bench
+  Circuit  PIs=4  POs=2  Gates=5  Nets=9  Levels=3
+  Total faults  : 18
+  Collapsed     : 13
+  Elapsed       : 0.001 s
+
+======================================================================
+  Step 1 — Circuit Levelization
+======================================================================
+  Level  0 : PIs  ['A', 'B', 'C', 'D']
+  Level  1 : E=AND(A,B), F=OR(C,D)
+  Level  2 : G=XOR(E,F), Z=NAND(A,F)
+  Level  3 : Y=NOT(G)
+
+======================================================================
+  Step 2 — Fault Equivalence (Collapsed Fault List)
+======================================================================
+
+  Equivalence classes (4 classes, 5 faults removed):
+
+    E SA-0              ← { E SA-0, B SA-0 }
+    F SA-1              ← { F SA-1, C SA-1, D SA-1 }
+    Y SA-0              ← { Y SA-0, G SA-1 }
+    Y SA-1              ← { Y SA-1, G SA-0 }
+
+  Collapsed fault list (13 faults):
+      1. A SA-0
+      2. A SA-1
+      3. B SA-1
+      4. C SA-0
+      5. D SA-0
+      6. E SA-0
+      7. E SA-1
+      8. F SA-0
+      9. F SA-1
+     10. Y SA-0
+     11. Y SA-1
+     12. Z SA-0
+     13. Z SA-1
+
+======================================================================
+  Step 3 — PODEM Test Vectors
+======================================================================
+
+  Fault                    A     B     C     D   Result
+  ────────────────────  ──────────────────────   ────────────
+  A SA-0                   1     1     0     0   DETECTED
+  A SA-1                   0     1     0     0   DETECTED
+  B SA-1                   1     0     0     0   DETECTED
+  C SA-0                   0     x     1     0   DETECTED
+  D SA-0                   0     x     0     1   DETECTED
+  E SA-0                   1     1     0     0   DETECTED
+  E SA-1                   0     x     0     0   DETECTED
+  F SA-0                   0     x     1     x   DETECTED
+  F SA-1                   0     x     0     0   DETECTED
+  Y SA-0                   0     x     0     0   DETECTED
+  Y SA-1                   1     1     0     0   DETECTED
+  Z SA-0                   0     x     x     x   DETECTED
+  Z SA-1                   1     x     1     x   DETECTED
+
+======================================================================
+  Summary
+======================================================================
+
+  Faults tested   : 13
+  Detected        : 13
+  Not detected    : 0
+  Fault coverage  : 100.00 %

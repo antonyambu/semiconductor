@@ -1,0 +1,30 @@
+# ISCAS-85 c17 benchmark circuit
+# 5 primary inputs, 2 primary outputs, 6 NAND gates
+#
+#   1 ──┐
+#       NAND → 10 ──┐
+#   3 ──┤           NAND → 22
+#       NAND → 11 ──┤
+#   6 ──┘     │     │
+#             ├─ NAND → 16
+#   2 ────────┘     │
+#                   NAND → 23
+#   7 ──── NAND → 19 ──┘
+#            │
+#           11
+#
+INPUT(1)
+INPUT(2)
+INPUT(3)
+INPUT(6)
+INPUT(7)
+
+OUTPUT(22)
+OUTPUT(23)
+
+10 = NAND(1, 3)
+11 = NAND(3, 6)
+16 = NAND(2, 11)
+19 = NAND(11, 7)
+22 = NAND(10, 16)
+23 = NAND(16, 19)

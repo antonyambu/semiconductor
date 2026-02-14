@@ -1,0 +1,28 @@
+# Larger example: mixed gate circuit
+#
+# Inputs: A, B, C, D
+# Outputs: Y, Z
+#
+#  A ──┐
+#      AND → E ──┐
+#  B ──┘         │
+#               XOR → G ── NOT → Y
+#  C ──┐         │
+#      OR  → F ──┘
+#  D ──┘    │
+#           └─────── NAND → Z
+#  A ─────────────────┘
+#
+INPUT(A)
+INPUT(B)
+INPUT(C)
+INPUT(D)
+
+OUTPUT(Y)
+OUTPUT(Z)
+
+E = AND(A, B)
+F = OR(C, D)
+G = XOR(E, F)
+Y = NOT(G)
+Z = NAND(A, F)

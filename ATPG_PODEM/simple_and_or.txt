@@ -1,0 +1,57 @@
+F:\work\brtk> & "C:/Program Files/Anaconda3/python.exe" -m podem_atpg examples/simple_and_or.bench
+
+======================================================================
+  PODEM ATPG — Test Generation Report
+======================================================================
+
+  Netlist       : examples/simple_and_or.bench
+  Circuit  PIs=3  POs=1  Gates=2  Nets=5  Levels=2
+  Total faults  : 10
+  Collapsed     : 6
+  Elapsed       : 0.000 s
+
+======================================================================
+  Step 1 — Circuit Levelization
+======================================================================
+  Level  0 : PIs  ['a', 'b', 'c']
+  Level  1 : d=AND(a,b)
+  Level  2 : f=OR(d,c)
+
+======================================================================
+  Step 2 — Fault Equivalence (Collapsed Fault List)
+======================================================================
+
+  Equivalence classes (2 classes, 4 faults removed):
+
+    d SA-0              ← { d SA-0, a SA-0, b SA-0 }
+    f SA-1              ← { f SA-1, d SA-1, c SA-1 }
+
+  Collapsed fault list (6 faults):
+      1. a SA-1
+      2. b SA-1
+      3. c SA-0
+      4. d SA-0
+      5. f SA-0
+      6. f SA-1
+
+======================================================================
+  Step 3 — PODEM Test Vectors
+======================================================================
+
+  Fault                    a     b     c   Result
+  ────────────────────  ────────────────   ────────────
+  a SA-1                   0     1     0   DETECTED
+  b SA-1                   1     0     0   DETECTED
+  c SA-0                   0     x     1   DETECTED
+  d SA-0                   1     1     0   DETECTED
+  f SA-0                   1     1     x   DETECTED
+  f SA-1                   0     x     0   DETECTED
+
+======================================================================
+  Summary
+======================================================================
+
+  Faults tested   : 6
+  Detected        : 6
+  Not detected    : 0
+  Fault coverage  : 100.00 %

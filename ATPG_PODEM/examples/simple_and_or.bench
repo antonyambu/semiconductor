@@ -1,0 +1,15 @@
+# Simple combinational circuit with mixed gate types
+#
+#   a ──┐
+#       AND → d ──┐
+#   b ──┘         OR → f (output)
+#   c ────────────┘
+#
+INPUT(a)
+INPUT(b)
+INPUT(c)
+
+OUTPUT(f)
+
+d = AND(a, b)
+f = OR(d, c)
